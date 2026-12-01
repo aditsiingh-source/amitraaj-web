@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nifty 500 Sheet</title>
+  <meta name="description" content="Excel-style spreadsheet for the Nifty 500 constituents with live prices and editable research columns.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600&family=IBM+Plex+Sans:wght@300;400;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/research/styles/app.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="17" height="17" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M1.5 7.5H18.5M1.5 13H18.5M8 7.5V18.5M13.5 7.5V18.5" stroke="currentColor" stroke-width="1.25"/>
+        </svg>
+        <h1 class="brand-title">Nifty 500 Sheet</h1>
+        <span class="sync-status num" id="sync-status" role="status">Prices idle</span>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="control-group">
+          <label class="visually-hidden" for="search-input">Filter ticker or company name</label>
+          <input
+            id="search-input"
+            class="field search-field"
+            type="search"
+            name="search"
+            autocomplete="off"
+            placeholder="Filter ticker or company…"
+          >
+        </div>
+
+        <div class="control-group">
+          <label class="visually-hidden" for="industry-select">Filter by industry</label>
+          <select id="industry-select" class="field select-field" name="industry">
+            <option value="">All industries</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label class="visually-hidden" for="mcap-select">Filter by market cap quartile</label>
+          <select id="mcap-select" class="field select-field" name="mcapTier">
+            <option value="">All market caps</option>
+            <option value="q1">Top 25%</option>
+            <option value="q2">Middle top 25%</option>
+            <option value="q3">Middle bottom 25%</option>
+            <option value="q4">Bottom 25%</option>
+          </select>
+        </div>
+
+        <button type="button" class="key key--primary" id="fetch-prices-btn">Fetch live prices</button>
+      </div>
+    </header>
+
+    <main class="sheet-main" id="sheet-main">
+      <!-- Loading state -->
+      <div class="state-panel state-loading" id="state-loading" role="status" aria-live="polite">
+        <div class="skeleton-grid" aria-hidden="true">
+          <div class="skeleton-row skeleton-header"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+          <div class="skeleton-row"></div>
+        </div>
+        <p class="state-caption">Loading Nifty 500 constituents…</p>
+      </div>
+
+      <!-- Error state -->
+      <div class="state-panel state-error" id="state-error" hidden role="alert">
+        <h2>Could not load the Nifty 500 sheet</h2>
+        <p id="error-message">The constituent file could not be read from the server.</p>
+        <button type="button" class="key key--primary" id="retry-load-btn">Retry loading</button>
+      </div>
+
+      <!-- Empty filter state -->
+      <div class="state-panel state-empty" id="state-empty" hidden>
+        <h2>No matching companies</h2>
+        <p id="empty-message">No Nifty 500 constituents match the current filter criteria.</p>
+        <button type="button" class="key" id="clear-filter-btn">Clear filters</button>
+      </div>
+
+      <!-- Full spreadsheet state -->
+      <div class="sheet-viewport" id="sheet-viewport" hidden>
+        <table class="sheet-table" id="sheet-table" role="grid" aria-label="Nifty 500 spreadsheet">
+          <thead id="sheet-thead"></thead>
+          <tbody id="sheet-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="statusbar">
+      <div class="sheet-tabs">
+        <span class="sheet-tab is-active">Nifty 500</span>
+      </div>
+      <div class="status-meta">
+        <span class="status-note" id="selection-summary">Click any cell to select, double-click or press Enter to edit</span>
+        <span class="status-note" id="price-source-note">Live quotes via NSE (.NS)</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/research/app.js" defer></script>
+</body>
+</html>
