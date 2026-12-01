@@ -1,0 +1,682 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Cobalt (deal 3/3, seed excel-like-nifty-500-equity-e7ba·b9108836·2026-12-01·r0)
+ * nav: top toolbar · signature: spreadsheet grid with two-line ticker cells and live price column · states: loading, empty, error, full
+ * axes: light/grotesk-sans/cool · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E5 S5 R5 V4 · weakest: P, utilitarian sheet leaves little room for argument; solved by leading with the exact two-line ticker cell and formula bar */
+@import url("./tokens.css");
+@import url("./base.css");
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+  width: 100%;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Top bar */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-md);
+  background: var(--color-paper);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  flex-shrink: 0;
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+.brand-mark {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  line-height: 1.1;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.topbar-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+}
+
+/* Inputs & Keycap Buttons (shared 36px height) */
+.field {
+  height: 2.25rem;
+  padding-block: 0;
+  padding-inline: var(--space-sm);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: var(--rule-hair) solid var(--color-muted);
+  border-radius: var(--radius-input);
+  outline: 2px solid transparent;
+  outline-offset: -3px;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.field::placeholder {
+  color: var(--color-muted);
+}
+
+@media (hover: hover) {
+  .field:hover:not(:disabled) {
+    background: var(--color-paper-2);
+  }
+}
+
+.field:focus-visible {
+  outline-color: var(--color-focus);
+  border-color: var(--color-ink-2);
+}
+
+.field:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.search-field {
+  width: 14.5rem;
+}
+
+.select-field {
+  max-width: 12.5rem;
+  cursor: pointer;
+}
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  height: 2.25rem;
+  padding-block: 0;
+  padding-inline: var(--space-md);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .key:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background: var(--color-paper-2);
+    border-color: var(--color-muted);
+  }
+}
+
+.key:active:not(:disabled) {
+  transform: translateY(1px);
+  background: var(--color-paper-3);
+}
+
+.key:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.key:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.key--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent-edge);
+  color: var(--color-accent-ink);
+  box-shadow: var(--shadow-key-accent);
+}
+
+@media (hover: hover) {
+  .key--primary:hover:not(:disabled) {
+    background: var(--color-accent-deep);
+    border-color: var(--color-accent-edge);
+  }
+}
+
+.key--primary:active:not(:disabled) {
+  background: var(--color-accent-deep);
+  box-shadow: var(--shadow-key-press);
+}
+
+.key--white {
+  background: var(--color-key-face);
+  border-color: var(--color-rule-2);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-key);
+}
+
+@media (hover: hover) {
+  .key--white:hover:not(:disabled) {
+    background: var(--color-paper);
+    border-color: var(--color-muted);
+  }
+}
+
+.key--white:active:not(:disabled) {
+  background: var(--color-paper-2);
+  box-shadow: var(--shadow-key-press);
+}
+
+/* Price Status Label */
+.sync-status {
+  padding-block: var(--space-3xs);
+  padding-inline: var(--space-xs);
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-input);
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sync-status.is-error {
+  color: var(--color-error);
+}
+
+.sync-status.is-done {
+  color: var(--color-success);
+}
+
+/* Main Sheet Shell */
+.sheet-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--color-paper);
+}
+
+.state-panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xl);
+  max-width: 40rem;
+}
+
+.state-panel h2 {
+  font-size: var(--text-section);
+  color: var(--color-ink);
+}
+
+.state-panel p {
+  font-size: var(--text-md);
+  color: var(--color-ink-2);
+}
+
+.state-loading {
+  max-width: none;
+  width: 100%;
+  justify-content: flex-start;
+  padding: var(--space-lg);
+}
+
+.skeleton-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.skeleton-row {
+  height: 3rem;
+  width: 100%;
+  border-radius: var(--radius-input);
+  background: var(--color-paper-2);
+  border: var(--rule-hair) solid var(--color-rule);
+}
+
+.skeleton-header {
+  height: 2.25rem;
+  background: var(--color-paper-3);
+}
+
+.state-caption {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+}
+
+/* Spreadsheet Viewport */
+.sheet-viewport {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--color-paper);
+}
+
+.sheet-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  table-layout: fixed;
+  background: var(--color-paper);
+}
+
+.sheet-table th,
+.sheet-table td {
+  border-right: var(--rule-hair) solid var(--color-rule);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  vertical-align: middle;
+}
+
+/* Column Letter Bar (A, B, C...) */
+.col-letters th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  height: 1.75rem;
+  padding: 0;
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  user-select: none;
+}
+
+.col-letters th.is-col-active {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-deep);
+}
+
+/* Column Title Row */
+.col-titles th {
+  position: sticky;
+  top: 1.75rem;
+  z-index: var(--z-sticky);
+  height: 2.5rem;
+  padding-block: 0;
+  padding-inline: var(--space-sm);
+  background: var(--color-paper-2);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-align: left;
+  border-bottom: var(--rule-hair) solid var(--color-rule-2);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.col-titles th.col-price-head {
+  text-align: right;
+}
+
+.col-titles th.col-detail-head {
+  text-align: center;
+}
+
+.col-titles th.is-col-active {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-deep);
+}
+
+/* Sticky Left Row Number Column */
+.row-gutter-head {
+  width: 3.25rem;
+  min-width: 3.25rem;
+  left: 0;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper-3);
+}
+
+.col-titles th.row-gutter-head {
+  z-index: var(--z-sticky-nav);
+  text-align: center;
+  color: var(--color-ink-2);
+  font-size: var(--text-xs);
+}
+
+.row-num {
+  position: sticky;
+  left: 0;
+  z-index: var(--z-raised);
+  width: 3.25rem;
+  min-width: 3.25rem;
+  padding-block: 0;
+  padding-inline: var(--space-xs);
+  background: var(--color-paper-2);
+  color: var(--color-ink-2);
+  font-family: var(--font-outlier);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  border-right: var(--rule-hair) solid var(--color-rule-2);
+  user-select: none;
+}
+
+tr.is-row-active .row-num {
+  background: var(--color-accent-wash);
+  color: var(--color-accent-deep);
+  font-weight: 600;
+}
+
+/* Header Sort / Rename Controls */
+.head-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+.head-btn--right {
+  justify-content: flex-end;
+}
+
+.head-btn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.sort-indicator {
+  font-size: var(--text-xs);
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+/* Column Widths */
+.col-ticker {
+  width: 21rem;
+  min-width: 17rem;
+}
+
+.col-price {
+  width: 9.5rem;
+  min-width: 8.5rem;
+}
+
+.col-detail {
+  width: 7.5rem;
+  min-width: 7rem;
+}
+
+.col-custom {
+  width: 10.5rem;
+  min-width: 9rem;
+}
+
+.cell-detail {
+  text-align: center;
+  padding-block: var(--space-2xs);
+}
+
+.detail-btn {
+  height: 2rem;
+  padding-inline: var(--space-md);
+  font-size: var(--text-xs);
+  text-decoration: none;
+}
+
+/* Data Cells */
+.sheet-cell {
+  height: 3.25rem;
+  padding-block: var(--space-xs);
+  padding-inline: var(--space-sm);
+  background: var(--color-paper);
+  cursor: cell;
+  position: relative;
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .sheet-tbody tr:hover .sheet-cell:not(.is-selected) {
+    background: var(--color-paper-2);
+  }
+}
+
+.sheet-cell.is-selected {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  background: var(--color-accent-wash);
+  z-index: var(--z-base);
+}
+
+.sheet-cell:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Two-line Ticker + Light Small Company Name */
+.ticker-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+.ticker-symbol {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ticker-name {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 300;
+  color: var(--color-ink-2);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Price Cell */
+.cell-price {
+  text-align: right;
+}
+
+.price-text {
+  font-family: var(--font-outlier);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.price-text.is-missing {
+  color: var(--color-muted);
+}
+
+/* Custom Blank Editable Cells */
+.cell-custom {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cell-custom.is-numeric {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Inline Cell Editor */
+.cell-editor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding-block: 0;
+  padding-inline: var(--space-sm);
+  border: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  z-index: var(--z-raised);
+}
+
+.cell-editor--num {
+  font-family: var(--font-outlier);
+  text-align: right;
+}
+
+/* Column Header Rename Input */
+.col-rename-input {
+  width: 100%;
+  height: 1.75rem;
+  padding-block: 0;
+  padding-inline: var(--space-xs);
+  border: var(--rule-hair) solid var(--color-accent);
+  border-radius: var(--radius-input);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.col-rename-input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+/* Bottom Status Bar */
+.statusbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  min-height: 2rem;
+  padding-block: 0;
+  padding-inline: var(--space-md);
+  background: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule-2);
+  flex-shrink: 0;
+}
+
+.sheet-tabs {
+  display: flex;
+  align-items: stretch;
+  height: 100%;
+}
+
+.sheet-tab {
+  display: inline-flex;
+  align-items: center;
+  padding-block: var(--space-2xs);
+  padding-inline: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-accent-deep);
+  background: var(--color-paper);
+  border-left: var(--rule-hair) solid var(--color-rule);
+  border-right: var(--rule-hair) solid var(--color-rule);
+  border-top: 2px solid var(--color-accent);
+}
+
+.status-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.status-note {
+  font-size: var(--text-xs);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 60rem) {
+  .topbar {
+    padding-inline: var(--space-sm);
+  }
+
+  .search-field {
+    width: 12rem;
+  }
+
+  .select-field {
+    max-width: 11rem;
+  }
+
+  .col-ticker {
+    width: 15rem;
+    min-width: 13rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .topbar-controls {
+    width: 100%;
+  }
+
+  .search-field,
+  .select-field {
+    width: 100%;
+    max-width: none;
+  }
+
+  .control-group {
+    flex: 1 1 100%;
+  }
+}
