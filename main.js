@@ -8,29 +8,29 @@ const closeBtn = document.getElementById('modal-close-btn');
 if (accessBtn && modal) {
   accessBtn.addEventListener('click', () => {
     // 1. Loading state
-    const originalText = accessBtn.textContent;
+    const originalHtml = accessBtn.innerHTML;
     accessBtn.textContent = 'Joining...';
-    accessBtn.style.background = '#a1a1a6'; 
+    accessBtn.style.background = '#64748b';
     accessBtn.style.pointerEvents = 'none';
-    
+
     // 2. Wait 1.2s then open modal
     setTimeout(() => {
       modal.classList.add('is-active');
-      
+
       // Reset the button in the background so it's ready when modal closes
       setTimeout(() => {
-        accessBtn.textContent = originalText;
-        accessBtn.style.background = '#007aff';
+        accessBtn.innerHTML = originalHtml;
+        accessBtn.style.background = '';
         accessBtn.style.pointerEvents = 'auto';
       }, 500);
     }, 1200);
   });
-  
+
   // Close modal on 'x' click
   closeBtn.addEventListener('click', () => {
     modal.classList.remove('is-active');
   });
-  
+
   // Close modal when clicking the blurred background
   modal.addEventListener('click', (e) => {
     if (e.target === modal) {
@@ -71,6 +71,7 @@ if (accessBtn && modal) {
   const letters = [];
   const split = (node) => {
     [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.ELEMENT_NODE) { split(child); return; }
       if (child.nodeType !== Node.TEXT_NODE) return;
       const frag = document.createDocumentFragment();
       child.textContent.split(/(\s+)/).forEach((part) => {
@@ -124,7 +125,7 @@ if (accessBtn && modal) {
   title.addEventListener('pointerleave', () => {
     letters.forEach((ch) => { ch.style.removeProperty('--lift'); ch.style.removeProperty('--grow'); });
   });
-  
+
   letters.forEach((ch) => {
     ch.addEventListener('pointerenter', () => {
       ch.classList.remove('is-pop');

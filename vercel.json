@@ -1,7 +1,0 @@
-{
-  "functions": {
-    "api/stocks.js": {
-      "includeFiles": "research/{nifty500_list.csv,price_cache.json}"
-    }
-  }
-}
