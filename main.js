@@ -1,29 +1,27 @@
 document.documentElement.classList.add('js');
 
-/* ── Archive Access Flow ── */
+/* ── Archive Access & Email-to-Unlock Flow ── */
+// Optional: paste your Google Apps Script Web App URL or Formspree URL here to log unlocked emails
+const EMAIL_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyFoDOmSdjarPsWltf0dHpHn3wXVnMXa3xOxnuzZ4-rgahbZMcLmQbaFIPu7ikSr1ZSQw/exec';
+
 const accessBtn = document.getElementById('archive-access-btn');
 const modal = document.getElementById('welcome-modal');
 const closeBtn = document.getElementById('modal-close-btn');
+const modalSub = document.getElementById('modal-sub');
+const emailForm = document.getElementById('email-gate-form');
+const emailInput = document.getElementById('gate-email-input');
+const gateSubmitBtn = document.getElementById('gate-submit-btn');
+const gateError = document.getElementById('gate-error');
+const driveWrap = document.getElementById('drive-unlock-wrap');
+
+let isUnlocked = false;
 
 if (accessBtn && modal) {
   accessBtn.addEventListener('click', () => {
-    // 1. Loading state
-    const originalHtml = accessBtn.innerHTML;
-    accessBtn.textContent = 'Joining...';
-    accessBtn.style.background = '#64748b';
-    accessBtn.style.pointerEvents = 'none';
-
-    // 2. Wait 1.2s then open modal
-    setTimeout(() => {
-      modal.classList.add('is-active');
-
-      // Reset the button in the background so it's ready when modal closes
-      setTimeout(() => {
-        accessBtn.innerHTML = originalHtml;
-        accessBtn.style.background = '';
-        accessBtn.style.pointerEvents = 'auto';
-      }, 500);
-    }, 1200);
+    modal.classList.add('is-active');
+    if (!isUnlocked && emailInput) {
+      setTimeout(() => emailInput.focus(), 120);
+    }
   });
 
   // Close modal on 'x' click
@@ -36,6 +34,56 @@ if (accessBtn && modal) {
     if (e.target === modal) {
       modal.classList.remove('is-active');
     }
+  });
+}
+
+if (emailForm && emailInput && gateSubmitBtn && driveWrap) {
+  emailInput.addEventListener('input', () => {
+    if (gateError) gateError.hidden = true;
+  });
+
+  emailForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!valid) {
+      if (gateError) gateError.hidden = false;
+      emailInput.focus();
+      return;
+    }
+
+    if (gateError) gateError.hidden = true;
+    emailInput.disabled = true;
+    gateSubmitBtn.disabled = true;
+    gateSubmitBtn.classList.add('is-loading');
+
+    if (EMAIL_WEBHOOK_URL) {
+      try {
+        fetch(EMAIL_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            email,
+            source: window.location.hostname || 'amitraaj.in',
+            timestamp: new Date().toISOString()
+          }),
+          keepalive: true
+        }).catch(() => {});
+      } catch (_) {}
+    }
+
+    // 1 second loading, then reveal Drive Link
+    setTimeout(() => {
+      isUnlocked = true;
+      emailForm.hidden = true;
+      if (modalSub) {
+        modalSub.textContent = 'Direct Link to our Trading Archive containing all sources.';
+      }
+      driveWrap.hidden = false;
+      gateSubmitBtn.classList.remove('is-loading');
+    }, 1000);
   });
 }
 /* ── Scroll reveal (staggered) ── */
