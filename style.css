@@ -256,20 +256,71 @@ main { position: relative; z-index: 1; padding: 0 16px; }
   display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
 }
 .pill {
-  display: inline-flex; align-items: center; gap: 9px;
-  padding: 11px 18px 11px 15px;
-  font-size: 15.5px;
-  font-weight: 500;
-  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 9px;
+  background: var(--card);
+  border-radius: 100px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.12), 0 2px 6px -2px rgba(0, 0, 0, 0.04);
   text-decoration: none;
-  background: var(--pill);
-  border-radius: 999px;
-  transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .3s;
+  color: var(--ink);
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.2s;
 }
-.pill svg { width: 20px; height: 20px; transition: transform .4s var(--ease); }
-.pill:hover { transform: translateY(-3px); background: #fff; box-shadow: 0 12px 28px -12px rgba(0,0,0,.25); }
-.pill:hover svg { transform: scale(1.15) rotate(-6deg); }
-.pill:active { transform: translateY(0) scale(.97); }
+
+.pill:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.18), 0 4px 10px -4px rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.15);
+}
+
+.pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pill__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: #f4f4f5;
+  border-radius: 50%;
+  border: 1px solid #e4e4e7;
+  flex-shrink: 0;
+}
+
+.pill__icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.pill__handle {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.pill__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dim);
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.pill__arrow svg {
+  width: 16px;
+  height: 16px;
+}
+
+.pill:hover .pill__arrow {
+  transform: translateX(3px);
+  color: var(--ink);
+}
 
 /* ── Offer + count ── */
 .offer {
@@ -468,8 +519,6 @@ main { position: relative; z-index: 1; padding: 0 16px; }
   .br-desktop { display: none; }
   .title { font-size: clamp(38px, 11.2vw, 52px); letter-spacing: -1.5px; }
   .title-sub { font-size: 0.62em; letter-spacing: -0.8px; }
-  .pill { font-size: 17px; padding: 13px 20px 13px 17px; }
-  .pill svg { width: 22px; height: 22px; }
   .paper { --lh: 28px; }
 }
 
