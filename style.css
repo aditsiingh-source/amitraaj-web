@@ -24,14 +24,19 @@ body {
   margin: 0;
   background-color: var(--bg);
   background-image:
-    linear-gradient(rgba(100, 100, 100, 0.04) 1px, transparent 1px),
-    linear-gradient(to right, rgba(100, 100, 100, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(100, 100, 100, 0.05) 1px, transparent 1px),
+    linear-gradient(to right, rgba(100, 100, 100, 0.05) 1px, transparent 1px);
   background-size: 40px 40px;
+  animation: grid-drift 16s linear infinite;
   color: var(--ink);
   font-family: var(--helv);
   -webkit-font-smoothing: antialiased;
   text-align: center;
   overflow-x: hidden;
+}
+@keyframes grid-drift {
+  0%   { background-position: 0 0, 0 0; }
+  100% { background-position: 40px 40px, 40px 40px; }
 }
 img, svg { display: block; }
 .sr-only, .hp {
@@ -315,6 +320,7 @@ main { position: relative; z-index: 1; padding: 0 16px; }
 .pill__arrow svg {
   width: 16px;
   height: 16px;
+  transition: transform 0.3s ease;
 }
 
 .pill:hover .pill__arrow {
@@ -387,10 +393,18 @@ main { position: relative; z-index: 1; padding: 0 16px; }
   background: #f3f3f0;
   border-bottom: 1px solid var(--line);
 }
-.window__bar i { width: 11px; height: 11px; border-radius: 50%; transition: background .3s; }
-.window__bar i:nth-child(1) { background: #ff5f57; }
-.window__bar i:nth-child(2) { background: #febc2e; }
-.window__bar i:nth-child(3) { background: #28c840; }
+.window__bar i {
+  width: 11px; height: 11px; border-radius: 50%;
+  transition: background .3s;
+  animation: dot-pulse 3.6s ease-in-out infinite;
+}
+.window__bar i:nth-child(1) { background: #ff5f57; animation-delay: 0s; }
+.window__bar i:nth-child(2) { background: #febc2e; animation-delay: 0.45s; }
+.window__bar i:nth-child(3) { background: #28c840; animation-delay: 0.9s; }
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.72; transform: scale(0.95); }
+  50%      { opacity: 1; transform: scale(1.06); }
+}
 .paper {
   --lh: 32px;
   padding: calc(var(--lh) * 1.5) clamp(22px, 6vw, 56px) calc(var(--lh) * 1.5);
@@ -400,6 +414,20 @@ main { position: relative; z-index: 1; padding: 0 16px; }
   background-position: 0 calc(var(--lh) * 1.5 - 5px);
 }
 .paper p { margin: 0 0 var(--lh); }
+.paper .signature::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: #1a1a1a;
+  animation: caret-blink 1.05s step-end infinite;
+}
+@keyframes caret-blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
 
 /* ── Premium Hero CTA (Bottom Button) ── */
 .hero-cta-wrapper {
@@ -480,6 +508,7 @@ main { position: relative; z-index: 1; padding: 0 16px; }
 .premium-cta__arrow svg {
   width: 20px;
   height: 20px;
+  transition: transform 0.3s ease;
 }
 
 .premium-cta:hover .premium-cta__arrow {
@@ -747,9 +776,19 @@ main { position: relative; z-index: 1; padding: 0 16px; }
   transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
 
+.course-card.is-in {
+  animation: card-float 5.5s ease-in-out infinite;
+}
+
 .course-card:hover {
-  transform: translateY(-4px);
+  animation-play-state: paused;
+  transform: translateY(-5px);
   box-shadow: 0 42px 84px -34px rgba(0, 0, 0, 0.26), 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+@keyframes card-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-4px); }
 }
 
 .course-card__body {
@@ -793,6 +832,8 @@ main { position: relative; z-index: 1; padding: 0 16px; }
 }
 
 .course-card__btn {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -810,14 +851,31 @@ main { position: relative; z-index: 1; padding: 0 16px; }
   transition: transform 0.2s var(--ease), background 0.2s, box-shadow 0.2s;
 }
 
-.course-card__btn:hover {
-  background: #172036;
-  transform: translateY(-1px);
-  box-shadow: 0 8px 20px -6px rgba(11, 17, 32, 0.35);
+.course-card__btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
+  animation: btn-sheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes btn-sheen {
+  0%, 55% { left: -60%; }
+  100%    { left: 130%; }
 }
 
 .course-card__btn svg {
   transition: transform 0.2s var(--ease);
+}
+
+.course-card__btn:hover {
+  background: #172036;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px -6px rgba(11, 17, 32, 0.35);
 }
 
 .course-card__btn:hover svg {
