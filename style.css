@@ -258,14 +258,15 @@ main { position: relative; z-index: 1; padding: 0 16px; }
 .pill {
   display: inline-flex; align-items: center; gap: 9px;
   padding: 11px 18px 11px 15px;
-  font-size: 16px;
+  font-size: 15.5px;
+  font-weight: 500;
   color: var(--ink);
   text-decoration: none;
   background: var(--pill);
   border-radius: 999px;
   transition: transform .4s var(--ease), box-shadow .4s var(--ease), background .3s;
 }
-.pill svg { width: 26px; height: 26px; transition: transform .4s var(--ease); }
+.pill svg { width: 20px; height: 20px; transition: transform .4s var(--ease); }
 .pill:hover { transform: translateY(-3px); background: #fff; box-shadow: 0 12px 28px -12px rgba(0,0,0,.25); }
 .pill:hover svg { transform: scale(1.15) rotate(-6deg); }
 .pill:active { transform: translateY(0) scale(.97); }
